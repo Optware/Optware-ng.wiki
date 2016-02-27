@@ -1,3 +1,5 @@
+This page briefly describes how you can contribute your patches to Optware-ng. For some starter guidelines on creating new packages see [Adding a package to Optware ng](https://github.com/Optware/Optware-ng/wiki/Adding-a-package-to-Optware-ng)
+
 # 1. Setting up development environment
 ## 1.1. Build requirements
 Official Optware-ng build machine (see http://jenkins.nas-admin.org/view/Optware) runs 64bit Ubuntu 14.04LTS with following modifications:
