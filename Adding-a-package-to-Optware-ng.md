@@ -99,7 +99,7 @@ When you try to build you package for the first time, if using wget, you have to
 make <package> CREATE_CHECKSUM=1
 ```
 
-Later on, don't forget to push this checksum to your fork before creating a pull request.
+Later on, don't forget to push this checksum to your fork before creating a pull request. Also, please test that your package builds and installs with `-j10` make switch.
 
 # 5. Useful examples
 Here're some useful examples to look at. The list is to be appended in the future.
