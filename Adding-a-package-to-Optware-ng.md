@@ -1,5 +1,7 @@
 The best way to learn Optware-ng build system is by studying examples. This page doesn't aim to fully describe all possible issues you may encounter, but will try to give you some guidelines for what to begin with.
 
+Refer to [Contributing to Optware ng](https://github.com/Optware/Optware-ng/wiki/Contributing-to-Optware-ng) to setup a development environment.
+
 # 1. Creating a new package Makefile using template
 
 ```
@@ -91,18 +93,26 @@ Also, if package uses libtool:
 	find $(<FOO>_IPK_DIR)$(TARGET_PREFIX) -type f -name '*.la' -exec rm -f {} \;
 ```
 
-# 4. Useful examples
+# 4. Building your package
+When you try to build you package for the first time, if using wget, you have to call `make` with `CREATE_CHECKSUM=1` argument, which will create `checksums/<packagesource>.sha512`:
+```
+make <package> CREATE_CHECKSUM=1
+```
+
+Later on, don't forget to push this checksum to your fork before creating a pull request.
+
+# 5. Useful examples
 Here're some useful examples to look at. The list is to be appended in the future.
-## 4.1. Python packages
+## 5.1. Python packages
 * `py-jinja2.mk` — pure python library
 * `py-django.mk` — pure python library that also installs binary/ies. This package also uses a different (older) version to build python25 package
 * `py-cryptography.mk` — python wrapper around C(++) library. This package also has a host build.
 
-## 4.2. Perl packages
+## 5.2. Perl packages
 * `perl-uri.mk` — pure perl module
 * `perl-dbd-mysql.mk` — perl module that links with C(++) library
 
-## 4.3. Various sourecode fetch schemes
+## 5.3. Various sourecode fetch schemes
 * `transmission.mk` — can fetch certain sourcecode revision using subversion
 * `gitosis.mk` — uses `git clone --bare` and `git archive` to fetch certain commit based on date
 * `vlc.mk` — uses git to clone and checkout specific commit based on date, then executes certain package-specific code that can be executed from git worktree only `git describe`, and finally archives excluding '.git' dir to save space
