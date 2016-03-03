@@ -8,9 +8,9 @@ Refer to [Contributing to Optware ng](https://github.com/Optware/Optware-ng/wiki
 $ make make/<package>.mk
 ```
 
-This will create `make/<package>.mk`, the Makefile that will be used to fetch source, configure, build, stage (if needed) and package your <package> (no pun intended). This template Makefile you created follows the following schema:
+This will create `make/<package>.mk`, the Makefile that will be used to fetch source, configure, build, stage (if needed) and package your \<package\> (no pun intended). This template Makefile you created follows the following schema:
 
-1. Source is fetched using <wget>
+1. Source is fetched using `wget`
 2. Configure stage uses `./configure` script. This template also assumes the use of libtool (see `$(PATCH_LIBTOOL) $(@D)/libtool` line)
 3. Package is built and installed using `make`
 
@@ -118,3 +118,8 @@ Here're some useful examples to look at. The list is to be appended in the futur
 * `vlc.mk` — uses git to clone and checkout specific commit based on date, then executes certain package-specific code that can be executed from git worktree only `git describe`, and finally archives excluding '.git' dir to save space
 * `template-cvs.mk` — fetches code using cvs. cvs is almost never used nowadays
 * `inferno.mk` — fetches code using mercurial host build
+
+## 5.4 Source configuration schemes
+* `template.mk` — classic autoconf'ed configure script configuration
+* `talloc.mk` — samba project homebrew waf
+* `6relayd.mk` — using cmake
