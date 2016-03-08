@@ -244,7 +244,7 @@ update-rc.d optware.sh defaults
 ````
 /etc/init.d/optware.sh start
 ````
-If you reenter terminal or reboot the device, the path is lost, to make it permanent add to /etc/init.d/optware.sh start
+If you reenter terminal or reboot the device, the path is lost, to make it permanent add optware path to /etc/profile.d, paste in terminal
 ````
 echo 'PATH=$PATH:/opt/bin:/opt/sbin' >> /etc/profile.d/optware-path.sh
 ````
