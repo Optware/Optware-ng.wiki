@@ -2,7 +2,7 @@ This page briefly describes how you can contribute your patches to Optware-ng. F
 
 # 1. Setting up development environment
 ## 1.1. Build requirements
-Official Optware-ng build machine (see http://jenkins.nas-admin.org/view/Optware) runs 64bit Ubuntu 14.04LTS with following modifications:
+Official Optware-ng build machine (see http://jenkins.nas-admin.org/view/Optware) runs 64bit Ubuntu 16.04LTS with following modifications:
 
 1. Additional packages installed: `ant build-essential git subversion cvs openjdk-7-jre openjdk-7-jdk texinfo m4 libglib2.0-dev flex bison yasm libxml2-dev ruby intltool unicode-data rcs gperf python-mako scons itstool libxml2-utils icon-naming-utils g++-multilib doxygen libgdk-pixbuf2.0-dev txt2man xmlto xsltproc docbook docbook-xsl asciidoc gcj-jdk cmake libncurses5-dev libx11-dev fakechroot p7zip-full`
 2. java 8 from oracle: `sudo add-apt-repository ppa:webupd8team/java` & `sudo aptitude install oracle-java8-installer`
