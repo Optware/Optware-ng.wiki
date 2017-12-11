@@ -2,13 +2,47 @@ This page briefly describes how you can contribute your patches to Optware-ng. F
 
 # 1. Setting up development environment
 ## 1.1. Build requirements
-Official Optware-ng build machine (see http://jenkins.nas-admin.org/view/Optware) runs 64bit Ubuntu 16.04LTS with following modifications:
+The official Optware-ng build machine (see http://jenkins.nas-admin.org/view/Optware) runs 64bit Ubuntu 16.04LTS with the following modifications:
 
-1. Additional packages installed: `ant build-essential git subversion cvs openjdk-7-jre openjdk-7-jdk texinfo m4 libglib2.0-dev flex bison yasm libxml2-dev ruby intltool unicode-data rcs gperf python-mako scons itstool libxml2-utils icon-naming-utils g++-multilib doxygen libgdk-pixbuf2.0-dev txt2man xmlto xsltproc docbook docbook-xsl asciidoc gcj-jdk cmake libncurses5-dev libx11-dev fakechroot p7zip-full lzip`
-2. openjdk7: `sudo add-apt-repository ppa:openjdk-r/ppa` & `sudo apt update` & `sudo apt install openjdk-7-jdk`
-2. java 8 from oracle: `sudo add-apt-repository ppa:webupd8team/java` & `sudo apt update` & `sudo apt install oracle-java8-installer`
-2. texinfo 4.13a built from source: http://ftp.gnu.org/gnu/texinfo/texinfo-4.13a.tar.gz
-3. This run as root `for f in $(cd /usr/lib/x86_64-linux-gnu; ls *crt*.o); do ln -s x86_64-linux-gnu/${f} /usr/lib/${f}; done`. This is needed for old emacs host build.
+1. Additional packages:
+
+   ```.sh
+   sudo apt-get install ant build-essential git subversion cvs texinfo m4 libglib2.0-dev 
+   sudo apt-get install flex bison yasm libxml2-dev ruby intltool unicode-data rcs gperf python-mako
+   sudo apt-get install scons itstool libxml2-utils icon-naming-utils g++-multilib doxygen libgdk-pixbuf2.0-dev
+   sudo apt-get install txt2man xmlto xsltproc docbook docbook-xsl asciidoc gcj-jdk cmake libncurses5-dev libx11-dev 
+   sudo apt-get install fakechroot p7zip-full lzip
+   ```
+
+2. OpenJDK-7: 
+
+   ```.sh
+   sudo add-apt-repository ppa:openjdk-r/ppa && sudo apt update && sudo apt install openjdk-7-jdk openjdk-7-jre
+   ```
+
+2. Java 8 (from Oracle):
+
+   ```.sh
+   sudo add-apt-repository ppa:webupd8team/java && sudo apt update && sudo apt install oracle-java8-installer
+   ```
+
+2. texinfo 4.13a (built and installed from source):
+
+   ```.sh
+   mkdir -p /tmp/texinfo && cd /tmp/texinfo
+   curl -O http://ftp.gnu.org/gnu/texinfo/texinfo-4.13a.tar.gz
+   tar xvf texinfo-4.13a.tar.gz
+   cd texinfo-4.13
+   ./configure && make && sudo make install
+   ```
+
+2. library fix-up (using symbolic links; needed for old `emacs` host build):
+
+   ```.sh
+   for f in $(cd /usr/lib/x86_64-linux-gnu; ls *crt*.o); do
+      sudo ln -s x86_64-linux-gnu/${f} /usr/lib/${f}
+   done
+   ```
 
 ## 1.2. Fetching source
 You can either clone Optware-ng sourcecode directly with `git clone https://github.com/Optware/Optware-ng.git`, or, if you plan to contribute to Optware-ng:
