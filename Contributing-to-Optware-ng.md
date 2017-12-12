@@ -11,7 +11,7 @@ The official Optware-ng build machine (see http://jenkins.nas-admin.org/view/Opt
         flex bison yasm libxml2-dev ruby intltool unicode-data rcs gperf python-mako \
         scons itstool libxml2-utils icon-naming-utils g++-multilib doxygen \
         libgdk-pixbuf2.0-dev txt2man xmlto xsltproc docbook docbook-xsl asciidoc \
-        gcj-jdk cmake libncurses5-dev libx11-dev fakechroot p7zip-full lzip
+        gcj-jdk cmake libncurses5-dev libx11-dev fakechroot p7zip-full lzip po4a
    ```
 
 2. OpenJDK-7: 
