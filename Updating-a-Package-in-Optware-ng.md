@@ -27,7 +27,7 @@ Here are some recurring scenarios encountered when building packages:
 
 # \<FOO\>_IPK_VERSION
 
-The package IPK version is reset to 1 on every upstream version upgrade (e.g., from 1.0.0 to 1.0.1). In some cases, the IPK version in related packages must also be reset. For example, if PHP_IPK_VERSION is reset to 1 (in `make/php.mk`), then PHP_THTTPD_IPK_VERSION, PHP_OPCACHE_IPK_VERSION, PHP_APACHE_IPK_VERSION, and EACCELERATOR_IPK_VERSION (in `make/php-thttpd.mk`, `make/php-opcache.mk`, `make/php-apache.mk`, and `make/eaccelerator.mk`, respectively) must also be reset.
+The package IPK version is reset to 1 on every upstream version upgrade (e.g., from 1.0.0 to 1.0.1). In some cases, the IPK version in related packages must also be reset. For example, if PHP_IPK_VERSION is reset to 1 (in `make/php.mk`), then PHP_OPCACHE_IPK_VERSION and PHP_APACHE_IPK_VERSION (in `make/php-opcache.mk` and `make/php-apache.mk`, respectively) must also be reset.
 
 The package IPK version is incremented by 1 whenever the package content is changed while in the scope of the current upstream version (e.g., still 1.0.0).
 
