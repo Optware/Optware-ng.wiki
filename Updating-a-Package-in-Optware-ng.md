@@ -11,6 +11,13 @@ Here are some recurring scenarios encountered when building packages:
 * Update the base URL for \<FOO\>_SITE in `make/foo.mk`
 * If the tarball naming has changed, update \<FOO\>_SOURCE and \<FOO\>_UNZIP, if needed
 * Increment \<FOO\>_IPK_VERSION
+* Future-proof the download to use a mirror (e.g., http://ipkg.nslu2-linux.org/sources) if the upstream isn't available, such as:
+
+```
+$(DL_DIR)/$(FOO_SOURCE):
+	$(WGET) -P $(@D) $(FOO_SITE)/$(@F) || \
+	$(WGET) -P $(@D) $(SOURCES_NLO_SITE)/$(@F)
+```
 
 ## 2. A newer version of the package source is available
 
