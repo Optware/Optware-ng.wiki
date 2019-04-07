@@ -7,7 +7,7 @@ The official Optware-ng build machine (see http://jenkins.nas-admin.org/view/Opt
 1. Additional packages:
 
    ```.sh
-   sudo apt install ant build-essential git subversion cvs texinfo m4 libglib2.0-dev \
+   sudo apt install ant bc build-essential git subversion cvs texinfo m4 libglib2.0-dev \
         flex bison yasm libxml2-dev ruby intltool unicode-data rcs gperf python-mako \
         scons itstool libxml2-utils icon-naming-utils g++-multilib doxygen \
         libgdk-pixbuf2.0-dev txt2man xmlto xsltproc docbook docbook-xsl asciidoc \
